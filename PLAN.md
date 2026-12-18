@@ -4,6 +4,25 @@ A personal digital library for books Quinten reads and listens to. It replaces a
 
 Status on 18 December 2026: planning and mockups are done. Nothing has been built.
 
+## Start here
+
+The repo holds only the handoff so far:
+
+| Path | What it is |
+|---|---|
+| `PLAN.md` | This plan. It is the source of truth |
+| `design/*.png` | Pictures of the seven mockup screens. Look at these first |
+| `design/mockup-source/` | Mockup markup, for exact sizes and colours |
+| `README.md` | Only a title. Replace it with a short description in phase 1 |
+
+Still to be set up:
+
+- There is no app code, deployment or `data` branch yet. The `data` branch is created in phase 3.
+- GitHub Pages must be switched on in phase 1. If that can't be done from Claude Code, ask Quinten to open the repo's Settings, choose Pages, and set the source to GitHub Actions.
+- Only the built app goes online. Keep `PLAN.md` and `design` out of the deployment.
+
+Begin with phase 1. Summarise it first, name anything unclear, and wait for Quinten's go.
+
 ## How to work on this
 
 1. Build one phase at a time. Stop after each phase, say what to check on the iPhone, and wait for a go before the next one.
@@ -41,7 +60,7 @@ Keep ratings, tags and genres tidy in the data, because later suggestions will u
 
 ## Design
 
-The `design` folder holds screenshots and the mockup source. The `.dc.html` files need a design editor to run, so read them for exact sizes, colours and markup. Don't copy them as app code. If the mockups and this plan disagree, this plan wins.
+The `design` folder holds a picture of every screen and the mockup source. The `.dc.html` files need a design editor to run, so read them for exact sizes, colours and markup. Don't copy them as app code. If the mockups and this plan disagree, this plan wins.
 
 The covers in the mockups are drawn stand-ins. Don't ship them. The app uses real artwork.
 
@@ -65,6 +84,18 @@ The covers in the mockups are drawn stand-ins. Don't ship them. The app uses rea
 - Text contrast is at least 4.5 to 1. Respect Reduce Motion.
 
 ### Screens
+
+| Screen | Picture |
+|---|---|
+| Library, light | `design/library-light.png` |
+| Library, dark, with series stacks | `design/library-dark-with-stacks.png` |
+| Wishlist | `design/wishlist.png` |
+| Add a book | `design/add-a-book.png` |
+| Book page, reading | `design/book-page-reading.png` |
+| Book page, listening | `design/book-page-listening.png` |
+| Finish moment | `design/finish-moment.png` |
+
+The dark Library is an example of a fuller collection. Its ratings and progress are made up, so don't use them as data.
 
 **Library**
 - Reading and Listening books stand large on the top shelf, aligned to the bottom, so tall and square covers share one line. With more than two, the shelf scrolls sideways.
