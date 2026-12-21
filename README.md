@@ -1,10 +1,8 @@
 # The Shelf
 
-A personal library for books read and listened to, built as an installable web app for the iPhone.
+A personal library for books read and listened to, made for the iPhone.
 
-The plan, decisions and phases are in [PLAN.md](PLAN.md). The mockups are in [design](design).
-
-Current stage: phase 1, a search test page that checks Apple and Open Library for the starting books.
+Current stage: working proof of concept. Books are saved on the device only.
 
 ## Working on it
 
@@ -20,4 +18,4 @@ npm run dev
 npm test
 ```
 
-Changes to `main` are built and published to GitHub Pages by `.github/workflows/deploy.yml`. Only the built app in `dist` goes online.
+Changes to `main` are built and published to GitHub Pages by `.github/workflows/deploy.yml`. Only the built app goes online.

@@ -24,11 +24,3 @@ export interface SearchResult {
   narrator: string | null;
 }
 
-export interface SearchOutcome {
-  results: SearchResult[];
-  /** The method that delivered the answer. */
-  method: RequestMethod;
-  /** True when a normal browser request was tried first and refused. */
-  fetchRefused: boolean;
-  ms: number;
-}

@@ -1,5 +1,5 @@
-import { createQueue, getJson } from './http';
-import type { SearchOutcome, SearchResult } from './types';
+import { getJson } from './http';
+import type { SearchResult } from './types';
 
 interface OpenLibraryDoc {
   key?: string;
@@ -7,14 +7,10 @@ interface OpenLibraryDoc {
   author_name?: string[];
   cover_i?: number;
   subject?: string[];
-  series?: string[];
 }
 
-// Open Library asks for about one request a second.
-const enqueue = createQueue(1100);
-
-export function openLibrarySearchUrl(title: string, author: string): string {
-  const p = new URLSearchParams({ title, author, limit: '10', fields: 'key,title,author_name,cover_i,subject,series' });
+export function openLibrarySearchUrl(q: string): string {
+  const p = new URLSearchParams({ q, limit: '12', fields: 'key,title,author_name,cover_i,subject' });
   return `https://openlibrary.org/search.json?${p}`;
 }
 
@@ -29,21 +25,15 @@ export function mapOpenLibraryDoc(doc: OpenLibraryDoc): SearchResult {
     author: doc.author_name?.[0] ?? '',
     coverUrl: cover('L'),
     coverFallbackUrl: cover('M'),
-    genres: (doc.subject ?? []).slice(0, 6),
-    series: doc.series?.length ? { name: doc.series[0], number: null, from: 'field' } : null,
+    // Open Library subjects are too messy to keep.
+    genres: [],
+    series: null,
     narrator: null,
   };
 }
 
-export function searchOpenLibrary(title: string, author: string): Promise<SearchOutcome> {
-  return enqueue(async () => {
-    const start = performance.now();
-    const res = await getJson<{ docs: OpenLibraryDoc[] }>(openLibrarySearchUrl(title, author), { jsonpParam: 'callback' });
-    return {
-      results: (res.data.docs ?? []).map(mapOpenLibraryDoc),
-      method: res.method,
-      fetchRefused: res.fetchRefused,
-      ms: Math.round(performance.now() - start),
-    };
-  });
+/** The backup, used only when Apple finds nothing. */
+export async function searchOpenLibrary(q: string, signal?: AbortSignal): Promise<{ results: SearchResult[] }> {
+  const res = await getJson<{ docs: OpenLibraryDoc[] }>(openLibrarySearchUrl(q), { signal });
+  return { results: (res.data.docs ?? []).map(mapOpenLibraryDoc) };
 }

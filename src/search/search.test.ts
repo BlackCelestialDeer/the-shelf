@@ -64,11 +64,11 @@ describe('pickBest', () => {
 
 describe('mappers', () => {
   it('maps an Apple audiobook', () => {
-    const m = mapAppleItem({ wrapperType: 'audiobook', collectionId: 7, collectionName: 'The Hunger Games', artistName: 'Suzanne Collins', artworkUrl100: 'https://x/100x100bb.jpg', primaryGenreName: 'Kids & Young Adults' }, 'audiobook');
+    const m = mapAppleItem({ collectionId: 7, collectionName: 'The Hunger Games', artistName: 'Suzanne Collins', artworkUrl100: 'https://x/100x100bb.jpg', primaryGenreName: 'Kids & Young Adults' }, 'audiobook');
     expect(m).toMatchObject({ kind: 'audiobook', title: 'The Hunger Games', coverUrl: 'https://x/1200x1200bb.jpg', coverFallbackUrl: 'https://x/100x100bb.jpg', genres: ['Kids & Young Adults'], narrator: null });
   });
   it('maps an Open Library result without inventing a format', () => {
-    const m = mapOpenLibraryDoc({ key: '/works/OL1W', title: 'Dune', author_name: ['Frank Herbert'], cover_i: 42 });
+    const m = mapOpenLibraryDoc({ key: '/works/OL1W', title: 'Dune', author_name: ['Frank Herbert'], cover_i: 42, subject: ['nyt:x'] });
     expect(m).toMatchObject({ kind: null, coverUrl: 'https://covers.openlibrary.org/b/id/42-L.jpg?default=false', series: null, genres: [] });
   });
   it('leaves the Open Library cover empty when there is none', () => {

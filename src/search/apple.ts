@@ -1,12 +1,11 @@
-import { createQueue, getJson } from './http';
+import { getJson } from './http';
 import { enlargeAppleArtwork, parseSeriesFromTitle } from './text';
-import type { MediaKind, SearchOutcome, SearchResult } from './types';
+import type { MediaKind, SearchResult } from './types';
 
-export type AppleStore = 'us' | 'gb' | 'nl';
+/** The search test showed no difference between stores; US has the largest English catalogue. */
+const STORE = 'us';
 
 interface AppleItem {
-  wrapperType?: string;
-  kind?: string;
   trackId?: number;
   collectionId?: number;
   trackName?: string;
@@ -18,14 +17,9 @@ interface AppleItem {
   primaryGenreName?: string;
 }
 
-// Apple allows about 20 searches a minute.
-const enqueue = createQueue(3100);
-/** Once a normal request is refused, go straight to the script callback. */
-let preferJsonp = false;
-
-export function appleSearchUrl(term: string, kind: MediaKind, store: AppleStore): string {
+export function appleSearchUrl(term: string, kind: MediaKind): string {
   const media = kind === 'book' ? 'ebook' : 'audiobook';
-  const p = new URLSearchParams({ term, media, entity: media, country: store, lang: 'en_us', limit: '10' });
+  const p = new URLSearchParams({ term, media, entity: media, country: STORE, lang: 'en_us', limit: '12' });
   return `https://itunes.apple.com/search?${p}`;
 }
 
@@ -43,21 +37,11 @@ export function mapAppleItem(item: AppleItem, kind: MediaKind): SearchResult {
     coverFallbackUrl: art,
     genres,
     series: parseSeriesFromTitle(title),
-    // Apple's search results have no narrator field.
     narrator: null,
   };
 }
 
-export function searchApple(term: string, kind: MediaKind, store: AppleStore): Promise<SearchOutcome> {
-  return enqueue(async () => {
-    const start = performance.now();
-    const res = await getJson<{ results: AppleItem[] }>(appleSearchUrl(term, kind, store), { jsonpParam: 'callback', preferJsonp });
-    if (res.fetchRefused) preferJsonp = true;
-    return {
-      results: (res.data.results ?? []).map((i) => mapAppleItem(i, kind)),
-      method: res.method,
-      fetchRefused: res.fetchRefused,
-      ms: Math.round(performance.now() - start),
-    };
-  });
+export async function searchApple(term: string, kind: MediaKind, signal?: AbortSignal): Promise<{ results: SearchResult[] }> {
+  const res = await getJson<{ results: AppleItem[] }>(appleSearchUrl(term, kind), { jsonpParam: 'callback', signal });
+  return { results: (res.data.results ?? []).map((i) => mapAppleItem(i, kind)) };
 }
