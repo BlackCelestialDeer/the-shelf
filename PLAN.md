@@ -2,7 +2,7 @@
 
 A personal digital library for books Quinten reads and listens to. It replaces an Apple note. The goal of version 1 is simple: something clearly better than that note, pleasant to open, and quick to add to.
 
-Status on 18 December 2026: planning and mockups are done. Nothing has been built.
+Status on 21 December 2026: phase 1 is done. The search test page is live on GitHub Pages and its results are recorded under phase 1.
 
 ## Start here
 
@@ -221,16 +221,16 @@ Settings has "Save a copy" and "Restore from a copy". Restoring asks for confirm
 
 ## Book search
 
-| Source | Use | Known | Unverified |
-|---|---|---|---|
-| Apple Search API | First choice, for both books and audiobooks | No key needed. About 20 searches a minute | Whether a normal browser request is allowed, or whether the older script callback method is needed. Cover quality. Coverage in the Dutch store |
-| Open Library | Backup | No key needed. About 1 request a second | Whether results and covers are good enough for his books |
+| Source | Use | Known |
+|---|---|---|
+| Apple Search API | First choice, for both books and audiobooks. US store | No key needed. About 20 searches a minute. Normal browser requests work. Large covers, no series or narrator |
+| Open Library | Backup | No key needed. About 1 request a second. Small covers, messy genres |
 
 - Wait until typing pauses for about 400 ms, and cancel outdated searches.
-- He reads and listens in English, so prefer English editions. Test the Dutch, British and American Apple stores.
+- He reads and listens in English, so prefer English editions.
 - Larger Apple covers are commonly requested by changing the size in the image address. This isn't documented, so fall back to the original address if it fails.
 - Series names, numbers and narrators may be missing. That's fine: they are optional.
-- Neither service could be reached during planning, so all of this still needs a real test.
+- Both services were tested in phase 1. See its result for details.
 
 ## Technology (Default)
 
@@ -254,6 +254,24 @@ Done when:
 - He has judged the blurred artwork. If mostly white, grey or black covers look flat, propose a colour boost.
 
 If neither source works from the browser, stop and discuss the options. Don't add a backend without asking.
+
+#### Result, 21 December 2026
+
+Tested in the US, UK and NL Apple stores and in Open Library, on a computer and on the iPhone.
+
+| Question | Conclusion |
+|---|---|
+| Source | Apple first. It found all six books in every store. Open Library stays the backup: it found them too, but its covers are small (about 320 by 500), its genres are messy and it doesn't say book or audiobook |
+| Store | US (Default). All three stores found every book in English, so the test shows no difference |
+| Request method | A normal browser request works for both sources. The script callback isn't needed, so no third-party script is loaded |
+| Covers | Reliable. The enlarged Apple address worked every time: books about 800 by 1200, audiobooks 1200 by 1200 |
+| Format | Reliable from Apple, because books and audiobooks are separate searches |
+| Genres | Always present from Apple, sometimes noisy. Store them as given |
+| Series | Never returned. Entered by hand |
+| Narrator | Never returned. No automatic lookup: the narrator field on audiobooks is filled in by hand |
+| Book page background | The planned treatment (blur and a dark layer) without a colour boost. Quinten preferred it on the iPhone |
+
+Matching: Apple sells some audiobooks per volume. "The Lord of the Rings" matched "The Two Towers", and "The Hunger Games" matched a special edition. In "Add a book" he picks from the list himself, so no automatic choice is made.
 
 ### Phase 2: the app, saved on the iPhone
 
